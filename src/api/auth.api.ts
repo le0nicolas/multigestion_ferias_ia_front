@@ -1,0 +1,3 @@
+import {apiRequest} from './client';import type{AuthResponse,Usuario}from'../types/domain';
+export interface RegisterPayload{nombre:string;apellido:string;email:string;password:string}
+export const authApi={register:(p:RegisterPayload)=>apiRequest<{message:string;userId:string|null;email:string;emailConfirmado:boolean}>('/auth/register',{method:'POST',auth:false,body:JSON.stringify(p)}),login:(email:string,password:string)=>apiRequest<AuthResponse>('/auth/login',{method:'POST',auth:false,body:JSON.stringify({email,password})}),resendConfirmation:(email:string)=>apiRequest<{message:string}>('/auth/resend-confirmation',{method:'POST',auth:false,body:JSON.stringify({email})}),me:()=>apiRequest<Usuario>('/auth/me')};
